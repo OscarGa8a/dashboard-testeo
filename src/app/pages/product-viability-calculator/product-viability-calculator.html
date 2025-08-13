@@ -1,0 +1,265 @@
+<div class="min-h-screen bg-black text-white">
+  <div class="max-w-5xl mx-auto p-6">
+    <h1 class="text-2xl md:text-3xl font-bold tracking-tight">
+      Calculadora de Viabilidad <span class="text-yellow-400">+ Scoring</span>
+    </h1>
+    <p class="text-sm text-neutral-300 mt-1">
+      Ingresa los datos de tu producto y obtén precio sugerido, BE-CPA y un
+      score final de testeo.
+    </p>
+
+    <!-- Formulario -->
+    <form [formGroup]="form" class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="md:col-span-3">
+        <label class="text-xs text-neutral-400">País tienda</label>
+        <input
+          formControlName="paisTienda"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+          placeholder="Colombia"
+        />
+      </div>
+
+      <div>
+        <label class="text-xs text-neutral-400">Equivalencia tasa</label>
+        <input
+          type="number"
+          step="0.0001"
+          formControlName="equivalenciaTasa"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+      <div>
+        <label class="text-xs text-neutral-400">Utilidad %</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="utilidadPorcentaje"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+      <div>
+        <label class="text-xs text-neutral-400">Impuestos %</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="impuestosPorcentaje"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label class="text-xs text-neutral-400">Efectividad %</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="efectividadPorcentaje"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+      <div>
+        <label class="text-xs text-neutral-400">Cancelados/Rechazados %</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="canceladosPorcentaje"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+      <div>
+        <label class="text-xs text-neutral-400">CPA % (si no costeado)</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="cpaPorcentaje"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label class="text-xs text-neutral-400">Precio proveedor (COP)</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="precioProveedor"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+      <div>
+        <label class="text-xs text-neutral-400">Flete base (COP)</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="fleteBase"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+      <div>
+        <label class="text-xs text-neutral-400">Fulfillment (COP)</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="fullfilment"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+
+      <div
+        class="md:col-span-3 flex items-center gap-3 bg-neutral-900 rounded-2xl p-3"
+      >
+        <input
+          id="chk"
+          type="checkbox"
+          formControlName="cpaCosteadoChecked"
+          class="h-4 w-4"
+        />
+        <label for="chk" class="text-sm"
+          >Usar
+          <span class="text-yellow-400 font-semibold">CPA costeado</span> fijo
+          (COP)</label
+        >
+      </div>
+
+      <div>
+        <label class="text-xs text-neutral-400">CPA costeado (COP)</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="cpaCosteadoCop"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+      <div>
+        <label class="text-xs text-neutral-400">CPA 2 (COP)</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="cpa2"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+      <div>
+        <label class="text-xs text-neutral-400"
+          >Precio de venta REAL (COP)</label
+        >
+        <input
+          type="number"
+          step="0.01"
+          formControlName="precioVentaReal"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+
+      <div class="md:col-span-3">
+        <label class="text-xs text-neutral-400">Precio competencia (COP)</label>
+        <input
+          type="number"
+          step="0.01"
+          formControlName="precioCompetencia"
+          class="w-full bg-neutral-900 rounded-xl px-3 py-2"
+        />
+      </div>
+    </form>
+
+    <!-- Resultados -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-neutral-900 rounded-2xl p-4 border border-yellow-500/30">
+        <h3 class="text-sm text-neutral-300">Precio de Venta Sugerido</h3>
+        <div class="text-2xl font-bold text-yellow-400 mt-1">
+          {{ out().precioVentaSugerido | number:'1.0-0' }} COP
+        </div>
+        <p class="text-xs text-neutral-400 mt-2">
+          Basado en utilidad {{ form.value.utilidadPorcentaje }}% e impuestos {{
+          form.value.impuestosPorcentaje }}%. CPA usado: {{ out().cpaUsadoCop |
+          number:'1.0-0' }} COP @if (out().cpaPorcentajeEfectivo>0) {
+          <span class="block"
+            >(CPA% efectivo: {{ out().cpaPorcentajeEfectivo*100 | number:'1.0-2'
+            }}%)</span
+          >
+          }
+        </p>
+      </div>
+      <div class="bg-neutral-900 rounded-2xl p-4 border border-yellow-500/30">
+        <h3 class="text-sm text-neutral-300">
+          Costos Totales (con PV sugerido)
+        </h3>
+        <div class="text-2xl font-bold mt-1">
+          {{ out().costosTotales | number:'1.0-0' }} COP
+        </div>
+        <p class="text-xs text-neutral-400 mt-2">
+          Flete con devoluciones: {{ out().fleteConDevoluciones | number:'1.0-0'
+          }} COP
+        </p>
+      </div>
+      <div class="bg-neutral-900 rounded-2xl p-4 border border-yellow-500/30">
+        <h3 class="text-sm text-neutral-300">Utilidad con PV sugerido</h3>
+        <div class="text-2xl font-bold mt-1">
+          {{ out().utilidadConPVSugerido | number:'1.0-0' }} COP
+        </div>
+        <p class="text-xs text-neutral-400 mt-2">
+          ROAS de equilibrio: {{ out().roasEquilibrio | number:'1.0-2' }} —
+          BE-CPA: {{ out().cpaBreakevenCop | number:'1.0-0' }} COP
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="mt-4 bg-neutral-900 rounded-2xl p-4 border border-yellow-500/30"
+    >
+      <h3 class="text-sm text-neutral-300">
+        Con tu <span class="text-yellow-400">Precio REAL</span>
+      </h3>
+      <p class="text-xs text-neutral-400">
+        Utilidad:
+        <span class="text-white font-semibold"
+          >{{ out().utilidadConPVReal | number:'1.0-0' }}</span
+        >
+        COP — % Utilidad:
+        <span class="text-white font-semibold"
+          >{{ out().porcentajeUtilidadConPVReal | number:'1.0-2' }}%</span
+        >
+      </p>
+    </div>
+
+    <!-- Scoring -->
+    <div
+      class="mt-8 bg-neutral-900 rounded-2xl p-5 border border-yellow-500/40"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-semibold">Score de Viabilidad</h2>
+          <p class="text-xs text-neutral-400">
+            Estimado con economía, logística y políticas (parámetros por defecto
+            para campos no declarados).
+          </p>
+        </div>
+        <div class="text-right">
+          <div
+            class="text-3xl font-bold"
+            [class.text-green-400]="score().score>=75"
+            [class.text-yellow-400]="score().score>=60 && score().score<75"
+            [class.text-red-400]="score().score<60"
+          >
+            {{ score().score | number:'1.0-0' }}%
+          </div>
+          <div class="text-xs text-neutral-400">{{ score().verdict }}</div>
+        </div>
+      </div>
+      <div class="mt-3 h-3 w-full bg-neutral-800 rounded-full overflow-hidden">
+        <div class="h-3 bg-yellow-400" [style.width.%]="score().score"></div>
+      </div>
+      <ul class="mt-3 text-xs text-neutral-300 list-disc pl-5">
+        @for (n of score().notes; track n) {
+        <li>{{ n }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="mt-8 text-xs text-neutral-500">
+      <p>
+        <strong>Nota de políticas:</strong> evita marcas registradas en el
+        nombre/creativos. Usa descriptores genéricos (p. ej., "Auriculares TWS
+        Pro").
+      </p>
+    </div>
+  </div>
+</div>
